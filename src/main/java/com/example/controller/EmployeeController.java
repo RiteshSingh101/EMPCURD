@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.entity.Employee;
 import com.example.service.EmployeeService;
+
+import jakarta.validation.Valid;
+
 import java.util.List;
 
 @RestController
@@ -24,7 +27,7 @@ public class EmployeeController {
 	}
 	
 	@PostMapping
-	public Employee createEmployee(@RequestBody Employee employee) {
+	public Employee createEmployee(@Valid @RequestBody Employee employee) {
 		return employeeService.createEmployee(employee);
 	}
 	
@@ -41,7 +44,7 @@ public class EmployeeController {
 	@PutMapping("/{id}")
 	public Employee updateEmployee(
 			@PathVariable Long id,
-			@RequestBody Employee employee
+			 @Valid @RequestBody Employee employee
 			) {
 		return employeeService.updateEmployee(id, employee);
 	}
@@ -50,5 +53,6 @@ public class EmployeeController {
 	public void delEmployee(@PathVariable Long id) {
 		employeeService.deleteEmployee(id);
 	}
+	
 	
 }

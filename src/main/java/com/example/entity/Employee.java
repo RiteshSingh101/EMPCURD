@@ -9,6 +9,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -24,21 +27,25 @@ public class Employee {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long id;
 	
+	@NotBlank
 	@Column(nullable = false)
 	private String name;
 	
 	@Column(unique = true, nullable = false)
 	@Email
+	@NotBlank
 	private String email;
 	
-	@Column(unique = true, length = 10)
+	@Pattern(regexp = "^[6-9]\\d{9}$", message = "Phone number must be 10 digits and start with 6-9")
 	private String phone;
 	
 	@Column(nullable = false)
+	@NotBlank
 	private String department;
 	
 	@Column(nullable = false)
 	@Positive
+	@NotNull
 	private Double salary;
 	
 	/**
